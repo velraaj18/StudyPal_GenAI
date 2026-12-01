@@ -7,6 +7,7 @@ langchain-huggingface
 langchain-chroma
 langchain-text-splitters
 langchain-groq
+langchain-community
 transformers
 sentence-transformers
 yt-search-py
