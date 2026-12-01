@@ -1,0 +1,13 @@
+streamlit
+python-dotenv
+nltk
+unstructured[pdf]
+langchain-core
+langchain-huggingface
+langchain-chroma
+langchain-text-splitters
+langchain-groq
+transformers
+sentence-transformers
+yt-search-py
+httpx   
