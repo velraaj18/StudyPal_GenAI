@@ -19,8 +19,11 @@ dependencies = [
     "streamlit>=1.67.0",
     "transformers>=5.24.1",
     "unstructured[pdf]>=0.27.38",
-    "yt-search-py>=1.2.0",
     "pymupdf>=1.26.0",
+    "youtube-search-python>=1.6.6",
+    "langchain>=1.5.2",
+    "langchain-classic>=1.1.0",
+    "yt-dlp>=2026.12.6",
 ]
 
 [build-system]

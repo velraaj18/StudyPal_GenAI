@@ -8,7 +8,7 @@ langchain-chroma
 langchain-text-splitters
 langchain-groq
 langchain-community
+langchain-classic
 transformers
 sentence-transformers
-yt-search-py
-httpx   
+yt-dlp

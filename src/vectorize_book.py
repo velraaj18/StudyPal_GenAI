@@ -4,7 +4,7 @@ import os
 from langchain_groq import ChatGroq
 
 #for loading the documents from directory and opening
-from langchain_community.document_loaders import DirectoryLoader, PyMuPDFLoader
+from langchain_community.document_loaders import DirectoryLoader, UnstructuredFileLoader
 
 # for chunking the documents
 from langchain_text_splitters import CharacterTextSplitter
@@ -29,28 +29,31 @@ print(data_dir)
 vector_db_dir = f"{parent_dir}/vector_db"
 print(vector_db_dir)
 
-embeddings = HuggingFaceEmbeddings()
+embedding = HuggingFaceEmbeddings()
 text_splitter = CharacterTextSplitter(chunk_size = 2000, chunk_overlap=200)
+chapters_vector_db_dir = f"{parent_dir}/chapters_vector_db"
 
-def vectorize_book_and_store(cls_subject_name: str, vector_db_name: str):
-    book_dir = f"{data_dir}/{cls_subject_name}"
-    print(book_dir)
+def vectorize_book_and_store_to_db(class_subject_name, vector_db_name):
+    book_dir = f"{data_dir}/{class_subject_name}"
     vector_db_path = f"{vector_db_dir}/{vector_db_name}"
-    doc_loader = DirectoryLoader(
-        path= book_dir,
-        glob="./*.pdf",
-        loader_cls=PyMuPDFLoader
-    )
-    documents = doc_loader.load()
-    print(f"Loaded {len(documents)} documents")
-
+    loader = DirectoryLoader(path=book_dir, glob="./*.pdf", loader_cls=UnstructuredFileLoader)
+    documents = loader.load()
     text_chunks = text_splitter.split_documents(documents)
-    print(f"Created {len(text_chunks)} chunks")
-
-    vector_store = Chroma.from_documents(documents=text_chunks, embedding=embeddings, persist_directory=vector_db_path)
-    print("Documents successfully stored in ChromaDB")
-
-    return vector_store
+    Chroma.from_documents(documents=text_chunks, embedding=embedding, persist_directory=vector_db_path)
+    print(f"{class_subject_name} saved to vector db: {vector_db_name}")
+    return 0
 
 
-vectorize_book_and_store("class_12/biology", "subject")
+def vectorize_chapters(class_subject_name):
+    book_dir = f"{data_dir}/{class_subject_name}"
+    for chapter in os.listdir(book_dir):
+        if not chapter.endswith('.pdf'):
+            continue
+        chapter_name = chapter[:-4]
+        chapter_pdf_path = f"{book_dir}/{chapter}"
+        loader = UnstructuredFileLoader(chapter_pdf_path)
+        documents = loader.load()
+        texts = text_splitter.split_documents(documents)
+        Chroma.from_documents(documents=texts, embedding=embedding, persist_directory=f"{chapters_vector_db_dir}/{chapter_name}")
+        print(f"{chapter_name} chapter vectorized")
+    return 0
