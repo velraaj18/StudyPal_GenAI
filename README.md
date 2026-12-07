@@ -15,3 +15,5 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 3. Close and reopen PowerShell, then verify:
 uv --version
+
+https://studypalgenai-18.streamlit.app/
